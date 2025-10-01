@@ -1,0 +1,84 @@
+{
+  "app_name": "爱心信使",
+  "login": {
+    "title": "登录",
+    "email": "电子邮件",
+    "password": "密码",
+    "login_button": "登录",
+    "register_link": "注册",
+    "forgot_password": "忘记密码？"
+  },
+  "register": {
+    "title": "注册",
+    "name": "姓名",
+    "email": "电子邮件",
+    "password": "密码",
+    "confirm_password": "确认密码",
+    "bio": "自我介绍",
+    "interests": "兴趣",
+    "register_button": "注册",
+    "login_link": "已有账户？"
+  },
+  "home": {
+    "title": "主页",
+    "today_recommendation": "今日匹配推荐",
+    "language": "语言",
+    "greeting": "您好，{{name}}！",
+    "no_recommendations": "今天没有推荐的匹配"
+  },
+  "matching": {
+    "title": "匹配",
+    "like": "喜欢",
+    "pass": "跳过",
+    "its_a_match": "匹配成功！",
+    "no_more_users": "没有更多用户了",
+    "loading": "正在寻找用户..."
+  },
+  "chat": {
+    "title": "聊天",
+    "type_message": "输入消息...",
+    "send": "发送",
+    "translate": "翻译",
+    "show_original": "显示原文",
+    "show_translation": "显示翻译",
+    "typing": "正在输入...",
+    "online": "在线",
+    "offline": "离线"
+  },
+  "profile": {
+    "title": "个人资料",
+    "edit": "编辑",
+    "logout": "登出",
+    "settings": "设置",
+    "language": "语言",
+    "notifications": "通知",
+    "privacy": "隐私"
+  },
+  "anniversary": {
+    "title": "纪念日日记",
+    "add_anniversary": "添加纪念日",
+    "date": "日期",
+    "description": "描述",
+    "save": "保存",
+    "no_anniversaries": "还没有纪念日"
+  },
+  "wishlist": {
+    "title": "爱的愿望清单",
+    "add_wish": "添加愿望",
+    "wish_description": "想做的事",
+    "i_like_it_too": "我也喜欢",
+    "no_wishes": "愿望清单是空的"
+  },
+  "emotions": {
+    "love": "我爱你",
+    "miss": "我想你",
+    "happy": "我很开心"
+  },
+  "languages": {
+    "ko": "한국어",
+    "en": "English",
+    "ja": "日本語",
+    "zh": "中文"
+  }
+}
+

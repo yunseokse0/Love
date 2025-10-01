@@ -1,0 +1,84 @@
+{
+  "app_name": "ラブメッセンジャー",
+  "login": {
+    "title": "ログイン",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "login_button": "ログイン",
+    "register_link": "新規登録",
+    "forgot_password": "パスワードをお忘れですか？"
+  },
+  "register": {
+    "title": "新規登録",
+    "name": "名前",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "confirm_password": "パスワード確認",
+    "bio": "自己紹介",
+    "interests": "興味",
+    "register_button": "登録",
+    "login_link": "既にアカウントをお持ちですか？"
+  },
+  "home": {
+    "title": "ホーム",
+    "today_recommendation": "今日のマッチング推薦",
+    "language": "言語",
+    "greeting": "こんにちは、{{name}}さん！",
+    "no_recommendations": "今日は推薦するマッチングがありません"
+  },
+  "matching": {
+    "title": "マッチング",
+    "like": "いいね",
+    "pass": "パス",
+    "its_a_match": "マッチング成功！",
+    "no_more_users": "これ以上のユーザーがいません",
+    "loading": "ユーザーを探しています..."
+  },
+  "chat": {
+    "title": "チャット",
+    "type_message": "メッセージを入力...",
+    "send": "送信",
+    "translate": "翻訳",
+    "show_original": "原文を表示",
+    "show_translation": "翻訳を表示",
+    "typing": "入力中...",
+    "online": "オンライン",
+    "offline": "オフライン"
+  },
+  "profile": {
+    "title": "プロフィール",
+    "edit": "編集",
+    "logout": "ログアウト",
+    "settings": "設定",
+    "language": "言語",
+    "notifications": "通知",
+    "privacy": "プライバシー"
+  },
+  "anniversary": {
+    "title": "記念日ダイアリー",
+    "add_anniversary": "記念日を追加",
+    "date": "日付",
+    "description": "説明",
+    "save": "保存",
+    "no_anniversaries": "まだ記念日がありません"
+  },
+  "wishlist": {
+    "title": "愛のウィッシュリスト",
+    "add_wish": "ウィッシュを追加",
+    "wish_description": "やりたいこと",
+    "i_like_it_too": "私も好き",
+    "no_wishes": "ウィッシュリストは空です"
+  },
+  "emotions": {
+    "love": "愛してる",
+    "miss": "会いたい",
+    "happy": "幸せ"
+  },
+  "languages": {
+    "ko": "한국어",
+    "en": "English",
+    "ja": "日本語",
+    "zh": "中文"
+  }
+}
+

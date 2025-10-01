@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "LoveMessenger",
+    "slug": "lovemessenger",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./Lovemessenger icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFD6E8"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lovemessenger.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./Lovemessenger icon.png",
+        "backgroundColor": "#FFD6E8"
+      },
+      "package": "com.lovemessenger.app",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "favicon": "./Lovemessenger icon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./Lovemessenger icon.png",
+          "color": "#FFD6E8"
+        }
+      ]
+    ]
+  }
+}
+

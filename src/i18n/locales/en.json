@@ -1,0 +1,84 @@
+{
+  "app_name": "LoveMessenger",
+  "login": {
+    "title": "Login",
+    "email": "Email",
+    "password": "Password",
+    "login_button": "Login",
+    "register_link": "Sign Up",
+    "forgot_password": "Forgot Password?"
+  },
+  "register": {
+    "title": "Sign Up",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "bio": "Bio",
+    "interests": "Interests",
+    "register_button": "Sign Up",
+    "login_link": "Already have an account?"
+  },
+  "home": {
+    "title": "Home",
+    "today_recommendation": "Today's Match Recommendations",
+    "language": "Language",
+    "greeting": "Hello, {{name}}!",
+    "no_recommendations": "No recommendations today"
+  },
+  "matching": {
+    "title": "Matching",
+    "like": "Like",
+    "pass": "Pass",
+    "its_a_match": "It's a Match!",
+    "no_more_users": "No more users to show",
+    "loading": "Finding users..."
+  },
+  "chat": {
+    "title": "Chat",
+    "type_message": "Type a message...",
+    "send": "Send",
+    "translate": "Translate",
+    "show_original": "Show Original",
+    "show_translation": "Show Translation",
+    "typing": "typing...",
+    "online": "online",
+    "offline": "offline"
+  },
+  "profile": {
+    "title": "Profile",
+    "edit": "Edit",
+    "logout": "Logout",
+    "settings": "Settings",
+    "language": "Language",
+    "notifications": "Notifications",
+    "privacy": "Privacy"
+  },
+  "anniversary": {
+    "title": "Anniversary Diary",
+    "add_anniversary": "Add Anniversary",
+    "date": "Date",
+    "description": "Description",
+    "save": "Save",
+    "no_anniversaries": "No anniversaries yet"
+  },
+  "wishlist": {
+    "title": "Love Wishlist",
+    "add_wish": "Add Wish",
+    "wish_description": "What do you want to do",
+    "i_like_it_too": "I like it too",
+    "no_wishes": "Wishlist is empty"
+  },
+  "emotions": {
+    "love": "I love you",
+    "miss": "I miss you",
+    "happy": "I'm happy"
+  },
+  "languages": {
+    "ko": "한국어",
+    "en": "English",
+    "ja": "日本語",
+    "zh": "中文"
+  }
+}
+
