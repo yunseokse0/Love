@@ -1,4 +1,3 @@
-require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
@@ -7,9 +6,8 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
-// Root endpoint - 웹 페이지 서빙
+// Root endpoint
 app.get('/', (req, res) => {
   res.send(`
     <!DOCTYPE html>
@@ -49,24 +47,12 @@ app.get('/', (req, res) => {
           font-size: 1.2em;
           margin-bottom: 30px;
         }
-        .api-info {
-          background: #f8f9fa;
-          padding: 20px;
+        .success {
+          background: #d4edda;
+          color: #155724;
+          padding: 15px;
           border-radius: 10px;
           margin: 20px 0;
-          text-align: left;
-        }
-        .api-info h3 {
-          color: #FF69B4;
-          margin-top: 0;
-        }
-        .endpoint {
-          background: #e9ecef;
-          padding: 8px 12px;
-          border-radius: 5px;
-          font-family: monospace;
-          margin: 5px 0;
-          font-size: 0.9em;
         }
         .emoji {
           font-size: 1.5em;
@@ -76,13 +62,6 @@ app.get('/', (req, res) => {
           margin-top: 30px;
           color: #999;
           font-size: 0.9em;
-        }
-        .success {
-          background: #d4edda;
-          color: #155724;
-          padding: 15px;
-          border-radius: 10px;
-          margin: 20px 0;
         }
       </style>
     </head>
@@ -99,23 +78,8 @@ app.get('/', (req, res) => {
           서버가 정상적으로 실행 중입니다!
           <span class="emoji">✨</span>
         </div>
-        
-        <div class="api-info">
-          <h3>🚀 API 엔드포인트</h3>
-          <div class="endpoint">GET /health - 서버 상태 확인</div>
-          <div class="endpoint">GET /api/test - API 테스트</div>
-          <div class="endpoint">POST /api/auth/register - 회원가입</div>
-          <div class="endpoint">POST /api/auth/login - 로그인</div>
-          <div class="endpoint">GET /api/matching/potential - 매칭 가능한 사용자</div>
-          <div class="endpoint">POST /api/matching/like/:userId - 좋아요</div>
-          <div class="endpoint">GET /api/chat - 채팅 목록</div>
-          <div class="endpoint">GET /api/anniversary - 기념일 목록</div>
-          <div class="endpoint">GET /api/wishlist - 위시리스트</div>
-        </div>
-        
         <div class="footer">
           <p>💖 Made with Love</p>
-          <p>환경: ${process.env.NODE_ENV || 'development'}</p>
           <p>배포 시간: ${new Date().toLocaleString('ko-KR')}</p>
         </div>
       </div>
@@ -129,26 +93,6 @@ app.get('/health', (req, res) => {
   res.json({ 
     status: 'OK', 
     message: 'LoveMessenger Server is running! 💕',
-    environment: process.env.NODE_ENV || 'development',
-    timestamp: new Date().toISOString()
-  });
-});
-
-// Simple API test
-app.get('/api/test', (req, res) => {
-  res.json({
-    message: 'API is working! 🚀',
-    timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV || 'development'
-  });
-});
-
-// Error handler
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ 
-    error: 'Something went wrong!',
-    message: err.message,
     timestamp: new Date().toISOString()
   });
 });
