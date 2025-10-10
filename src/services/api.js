@@ -1,7 +1,10 @@
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
 
-const API_URL = 'http://localhost:3000/api'; // 개발 환경용 - 실제 배포 시 변경 필요
+// 자동으로 환경 감지
+const API_URL = process.env.NODE_ENV === 'production'
+  ? '/api'  // Vercel 배포 시 같은 도메인 사용
+  : 'http://localhost:3000/api'; // 로컬 개발
 
 const api = axios.create({
   baseURL: API_URL,

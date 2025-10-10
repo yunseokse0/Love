@@ -1,19 +1,29 @@
 require('dotenv').config();
 const express = require('express');
 const http = require('http');
-const socketIO = require('socket.io');
 const cors = require('cors');
 const { sequelize } = require('./models');
-const socketHandler = require('./socket');
 
 const app = express();
 const server = http.createServer(app);
-const io = socketIO(server, {
-  cors: {
-    origin: '*',
-    methods: ['GET', 'POST'],
-  },
-});
+
+// Socket.IO (только для локального окружения)
+let io;
+const isVercel = process.env.VERCEL === '1';
+
+if (!isVercel) {
+  const socketIO = require('socket.io');
+  const socketHandler = require('./socket');
+  
+  io = socketIO(server, {
+    cors: {
+      origin: '*',
+      methods: ['GET', 'POST'],
+    },
+  });
+  
+  socketHandler(io);
+}
 
 // Middleware
 app.use(cors());
@@ -31,12 +41,31 @@ app.use('/api/chat', require('./routes/chat'));
 app.use('/api/anniversary', require('./routes/anniversary'));
 app.use('/api/wishlist', require('./routes/wishlist'));
 
-// Socket.IO
-socketHandler(io);
-
 // Health check
 app.get('/health', (req, res) => {
-  res.json({ status: 'OK', message: 'LoveMessenger Server is running! 💕' });
+  res.json({ 
+    status: 'OK', 
+    message: 'LoveMessenger Server is running! 💕',
+    environment: process.env.NODE_ENV || 'development',
+    socketIO: !isVercel ? 'enabled' : 'disabled (Vercel environment)'
+  });
+});
+
+// Root endpoint
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'LoveMessenger API',
+    version: '1.0.0',
+    endpoints: {
+      health: '/health',
+      auth: '/api/auth/*',
+      user: '/api/user/*',
+      matching: '/api/matching/*',
+      chat: '/api/chat/*',
+      anniversary: '/api/anniversary/*',
+      wishlist: '/api/wishlist/*'
+    }
+  });
 });
 
 // Error handler
@@ -53,18 +82,31 @@ async function startServer() {
     await sequelize.authenticate();
     console.log('✅ Database connected successfully!');
 
-    // Sync models (development only - use migrations in production)
-    await sequelize.sync({ alter: true });
+    // Sync models (alter in development, false in production)
+    const syncOptions = process.env.NODE_ENV === 'production' 
+      ? { alter: false } 
+      : { alter: true };
+    
+    await sequelize.sync(syncOptions);
     console.log('✅ Database models synchronized!');
 
-    server.listen(PORT, () => {
-      console.log(`💕 LoveMessenger Server is running on port ${PORT}`);
-    });
+    // Only start server if not in Vercel serverless environment
+    if (!isVercel) {
+      server.listen(PORT, () => {
+        console.log(`💕 LoveMessenger Server is running on port ${PORT}`);
+      });
+    }
   } catch (error) {
     console.error('❌ Unable to start server:', error);
-    process.exit(1);
+    if (!isVercel) {
+      process.exit(1);
+    }
   }
 }
 
+// Initialize database connection
 startServer();
+
+// Export for Vercel serverless
+module.exports = app;
 

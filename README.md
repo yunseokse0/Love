@@ -233,6 +233,24 @@ expo build:android
 expo build:ios
 ```
 
+## 🚀 Vercel 배포
+
+백엔드 API를 Vercel에 배포하려면:
+
+1. **배포 가이드 확인**: `VERCEL_DEPLOYMENT.md` 파일 참조
+2. **체크리스트**: `DEPLOYMENT_CHECKLIST.md` 확인
+3. **빠른 배포**:
+   ```bash
+   # GitHub에 푸시
+   git push
+   
+   # Vercel에서 자동 배포 또는
+   vercel --prod
+   ```
+
+**중요**: Socket.IO는 Vercel 서버리스 환경에서 제한적으로 작동합니다.
+실시간 채팅 기능을 위해서는 Pusher 또는 Ably 사용을 권장합니다.
+
 ## 🧪 테스트 계정
 
 개발 및 테스트를 위해 다음과 같이 테스트 계정을 생성할 수 있습니다:

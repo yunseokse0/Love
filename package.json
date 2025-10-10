@@ -7,12 +7,15 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:web": "expo export --platform web",
     "server": "cd server && npm start"
   },
   "dependencies": {
     "expo": "~50.0.0",
     "react": "18.2.0",
     "react-native": "0.73.0",
+    "react-dom": "18.2.0",
+    "react-native-web": "~0.19.6",
     "expo-status-bar": "~1.11.1",
     "@react-navigation/native": "^6.1.9",
     "@react-navigation/bottom-tabs": "^6.5.11",

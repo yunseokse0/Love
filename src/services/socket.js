@@ -1,7 +1,10 @@
 import { io } from 'socket.io-client';
 import * as SecureStore from 'expo-secure-store';
 
-const SOCKET_URL = 'http://localhost:3000'; // 개발 환경용
+// 자동으로 환경 감지
+const SOCKET_URL = process.env.NODE_ENV === 'production'
+  ? (typeof window !== 'undefined' ? window.location.origin : '')  // Vercel 배포 시
+  : 'http://localhost:3000'; // 로컬 개발
 
 class SocketService {
   constructor() {

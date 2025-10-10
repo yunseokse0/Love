@@ -4,17 +4,42 @@ const dbConfig = require('../config/database');
 const env = process.env.NODE_ENV || 'development';
 const config = dbConfig[env];
 
-const sequelize = new Sequelize(
-  config.database,
-  config.username,
-  config.password,
-  {
-    host: config.host,
+let sequelize;
+
+if (config.url) {
+  // PostgreSQL with connection URL (for production/Vercel)
+  sequelize = new Sequelize(config.url, {
     dialect: config.dialect,
+    dialectOptions: config.dialectOptions,
     logging: config.logging,
-    pool: config.pool,
-  }
-);
+    pool: {
+      max: 5,
+      min: 0,
+      acquire: 30000,
+      idle: 10000,
+    },
+  });
+} else if (config.storage) {
+  // SQLite (for development)
+  sequelize = new Sequelize({
+    dialect: config.dialect,
+    storage: config.storage,
+    logging: config.logging,
+  });
+} else {
+  // MySQL/PostgreSQL with credentials
+  sequelize = new Sequelize(
+    config.database,
+    config.username,
+    config.password,
+    {
+      host: config.host,
+      dialect: config.dialect,
+      logging: config.logging,
+      pool: config.pool,
+    }
+  );
+}
 
 const db = {};
 
