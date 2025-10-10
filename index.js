@@ -1,55 +1,13 @@
 require('dotenv').config();
 const express = require('express');
-const http = require('http');
 const cors = require('cors');
-const { sequelize } = require('./server/models');
 
 const app = express();
-const server = http.createServer(app);
-
-// Socket.IO (только для локального окружения)
-let io;
-const isVercel = process.env.VERCEL === '1';
-
-if (!isVercel) {
-  const socketIO = require('socket.io');
-  const socketHandler = require('./server/socket');
-  
-  io = socketIO(server, {
-    cors: {
-      origin: '*',
-      methods: ['GET', 'POST'],
-    },
-  });
-  
-  socketHandler(io);
-}
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Static files for uploads
-app.use('/uploads', express.static('uploads'));
-
-// Routes
-app.use('/api/auth', require('./server/routes/auth'));
-app.use('/api/user', require('./server/routes/user'));
-app.use('/api/matching', require('./server/routes/matching'));
-app.use('/api/chat', require('./server/routes/chat'));
-app.use('/api/anniversary', require('./server/routes/anniversary'));
-app.use('/api/wishlist', require('./server/routes/wishlist'));
-
-// Health check
-app.get('/health', (req, res) => {
-  res.json({ 
-    status: 'OK', 
-    message: 'LoveMessenger Server is running! 💕',
-    environment: process.env.NODE_ENV || 'development',
-    socketIO: !isVercel ? 'enabled' : 'disabled (Vercel environment)'
-  });
-});
 
 // Root endpoint - 웹 페이지 서빙
 app.get('/', (req, res) => {
@@ -119,11 +77,23 @@ app.get('/', (req, res) => {
           color: #999;
           font-size: 0.9em;
         }
+        .success {
+          background: #d4edda;
+          color: #155724;
+          padding: 15px;
+          border-radius: 10px;
+          margin: 20px 0;
+        }
       </style>
     </head>
     <body>
       <div class="container">
         <h1>💕 LoveMessenger</h1>
+        <div class="success">
+          <span class="emoji">🎉</span>
+          Vercel 배포 성공!
+          <span class="emoji">🎉</span>
+        </div>
         <div class="status">
           <span class="emoji">✨</span>
           서버가 정상적으로 실행 중입니다!
@@ -133,6 +103,7 @@ app.get('/', (req, res) => {
         <div class="api-info">
           <h3>🚀 API 엔드포인트</h3>
           <div class="endpoint">GET /health - 서버 상태 확인</div>
+          <div class="endpoint">GET /api/test - API 테스트</div>
           <div class="endpoint">POST /api/auth/register - 회원가입</div>
           <div class="endpoint">POST /api/auth/login - 로그인</div>
           <div class="endpoint">GET /api/matching/potential - 매칭 가능한 사용자</div>
@@ -145,7 +116,7 @@ app.get('/', (req, res) => {
         <div class="footer">
           <p>💖 Made with Love</p>
           <p>환경: ${process.env.NODE_ENV || 'development'}</p>
-          <p>Socket.IO: ${!isVercel ? '활성화' : '비활성화 (Vercel 환경)'}</p>
+          <p>배포 시간: ${new Date().toLocaleString('ko-KR')}</p>
         </div>
       </div>
     </body>
@@ -153,45 +124,34 @@ app.get('/', (req, res) => {
   `);
 });
 
+// Health check
+app.get('/health', (req, res) => {
+  res.json({ 
+    status: 'OK', 
+    message: 'LoveMessenger Server is running! 💕',
+    environment: process.env.NODE_ENV || 'development',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// Simple API test
+app.get('/api/test', (req, res) => {
+  res.json({
+    message: 'API is working! 🚀',
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || 'development'
+  });
+});
+
 // Error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ error: 'Something went wrong!' });
+  res.status(500).json({ 
+    error: 'Something went wrong!',
+    message: err.message,
+    timestamp: new Date().toISOString()
+  });
 });
-
-// Database sync and server start
-const PORT = process.env.PORT || 3000;
-
-async function startServer() {
-  try {
-    await sequelize.authenticate();
-    console.log('✅ Database connected successfully!');
-
-    // Sync models (alter in development, false in production)
-    const syncOptions = process.env.NODE_ENV === 'production' 
-      ? { alter: false } 
-      : { alter: true };
-    
-    await sequelize.sync(syncOptions);
-    console.log('✅ Database models synchronized!');
-
-    // Only start server if not in Vercel serverless environment
-    if (!isVercel) {
-      server.listen(PORT, () => {
-        console.log(`💕 LoveMessenger Server is running on port ${PORT}`);
-      });
-    }
-  } catch (error) {
-    console.error('❌ Unable to start server:', error);
-    if (!isVercel) {
-      process.exit(1);
-    }
-  }
-}
-
-// Initialize database connection
-startServer();
 
 // Export for Vercel serverless
 module.exports = app;
-
