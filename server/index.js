@@ -7,9 +7,9 @@ const { sequelize } = require('./models');
 const app = express();
 const server = http.createServer(app);
 
-// Socket.IO (только для локального окружения)
+// Socket.IO (Vercel에서는 비활성화)
 let io;
-const isVercel = process.env.VERCEL === '1';
+const isVercel = process.env.VERCEL === '1' || process.env.VERCEL_ENV || process.env.NODE_ENV === 'production';
 
 if (!isVercel) {
   const socketIO = require('socket.io');
